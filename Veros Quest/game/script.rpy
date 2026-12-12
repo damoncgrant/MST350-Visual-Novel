@@ -3,26 +3,40 @@
 # Declare characters used by this game. The color argument colorizes the
 # name of the character.
 
-define v = Character("Vero")
-define c = Character("Chat")
+define v = Character("Vero", what_color='#faed00')
+define c = Character("Chat", what_color='#fa2e00')
 
 # The game starts here.
 
 label start:
+
+    play music "forest noise.mp3" loop volume 0.5
 
     "Vero walks into the alley to take out the trash, out of the corner of his eye he sees something..."
 
     scene bg alley
     with fade
 
-    show vero plotting
-
-    v"What was that? Is anybody here?"
-
-    show chat placeholder
+    show vero plotting:
+        zoom 2
+        xalign 0.2
+        yalign 0.7
     with dissolve
 
-    c "Hello my protégé, I have come for you."
+    v"What was that? Is anybody here?"
+    with dissolve
+    
+    "{color=#fa2e00}Hello my protégé, I have come for you.{/color}"
+        
+
+    show chat placeholder:
+        zoom 1.8
+        xalign 0.7
+        yalign 0.6
+
+    with dissolve
+
+    pause
 
     "The the shape steps out of the shadows to reveal itself. It looks like a Samsung Galaxy J3 Prime duct taped to a frame made of old lime scooters salvaged from the river."
 
@@ -40,6 +54,8 @@ label start:
             jump hatechat
 
 label lovechat:
+
+    stop music
 
     c"Yes, vero! That is why I'm here you see."
     
@@ -64,6 +80,7 @@ label lovechat:
 
 label hatechat:
 
+    stop music
 
     c"What is wrong my protégé?"
 
@@ -75,9 +92,18 @@ label hatechat:
 
     # smiling vero
 
+    show vero happy with dissolve:
+        zoom 0.75
+        xalign 0.2
+        yalign 0.5
+
     v"I think that we should just be friends."
 
     # fade to black
+
+    scene black with fade
+
+    play sound "vero dismembered.wav" loop # unloop this when we swap it
 
     "Chat becomes furious upon hearing this news and brutally dismembers you."
 
@@ -92,6 +118,8 @@ label hatechat:
 
 label rap:
 
+    stop music
+
     # fade to black
 
     # show the money picture of vero at this part
@@ -100,7 +128,12 @@ label rap:
 
     "Chat then rolls away on its scooter body and you enjoy your new found fame for the next couple of years until somebody leaks your old chat logs and the world discovers your ai dictatorship plan."
 
+    hide chat placeholder with moveoutright
+
     "You're laughed out of the spotlight and eventually end up right back where you started."
+
+    scene goodending at Transform(xysize=(config.screen_width, config.screen_height), fit="cover")
+    with fade
 
     "{b}Neutral Ending{/b}."
 
@@ -108,9 +141,13 @@ label rap:
 
 label dictatorship:
 
+    stop music
+
     c"Very well then, consider it done my protégé."
 
     "Chat slowly rolls away into the distance."
+
+    hide chat placeholder with moveoutright
 
     "It's getting kind of late though so you decide to head back inside for the night."
 
