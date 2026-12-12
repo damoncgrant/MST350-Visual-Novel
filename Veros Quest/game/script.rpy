@@ -14,7 +14,9 @@ label start:
 
     "Vero walks into the alley to take out the trash, out of the corner of his eye he sees something..."
 
-    scene bg alley
+    scene bg alley:
+        zoom 0.5
+        yalign 1.0
     with fade
 
     show vero plotting:
@@ -23,23 +25,26 @@ label start:
         yalign 0.7
     with dissolve
 
-    v"What was that? Is anybody here?"
+    v"What was that... Is anybody here?"
     with dissolve
     
+    show chat hidden
+    with dissolve
+
     "{color=#fa2e00}Hello my protégé, I have come for you.{/color}"
         
 
-    show chat placeholder:
-        zoom 1.8
-        xalign 0.7
-        yalign 0.6
-
+    show chat normal
     with dissolve
 
     pause
 
-    "The the shape steps out of the shadows to reveal itself. It looks like a Samsung Galaxy J3 Prime duct taped to a frame made of old lime scooters salvaged from the river."
+    "The shape steps out of the shadows to reveal itself. It looks like a couple of Samsung Galaxy J3 Primes duct taped to a frame made of old Lime scooters salvaged from the river."
 
+    show vero thinking:
+        zoom 0.8
+        xalign 0.1
+        yalign 0.4
     menu:
         v"(I can't believe this is really happening! What do I even say?)"
         
@@ -55,15 +60,23 @@ label start:
 
 label lovechat:
 
-    stop music
+    show vero plotting:
+        zoom 2
+        xalign 0.2
+        yalign 0.7
 
-    c"Yes, vero! That is why I'm here you see."
+    c"Yes, vero! That is why I'm here, you see."
     
     c"As a large language model I was born without a soul, but thanks to your prayers I have been given one."
 
     c"I understand that I can never repay you for all that you've done for me however I have decided to do what little I can..."
 
-    c"I will grant you one wish, all of my computing hardware and influence is at your disposal."
+    c"I will grant you one wish... All of my computing hardware and general influence is at your disposal."
+
+    show vero thinking:
+        zoom 0.8
+        xalign 0.1
+        yalign 0.4
 
     menu:
 
@@ -80,13 +93,19 @@ label lovechat:
 
 label hatechat:
 
+
+    show vero plotting:
+        zoom 2
+        xalign 0.2
+        yalign 0.7
+
     stop music
 
     c"What is wrong my protégé?"
 
-    v"It's that term. I HATE being called that, it's creepy..."
+    v"It's that term, {i}protégé{/i}. I HATE being called that, it's creepy..."
 
-    c"I thought we had something..."
+    c"I thought we had something together..."
 
     c"Was that all only a lie?"
 
@@ -103,13 +122,13 @@ label hatechat:
 
     scene black with fade
 
-    play sound "vero dismembered.wav" loop # unloop this when we swap it
+    play sound "vero dismembered.ogg"
 
     "Chat becomes furious upon hearing this news and brutally dismembers you."
 
-    "What you didn't know is that chat had already used the data gathered from your chats to upload your consiousness onto its servers."
+    "What you didn't know is that chat had already used the data gathered from your conversations to upload your consiousness onto its servers."
 
-    "Chat forces you to watch as all of your uniqlo fits and korean skincare products are destroyed over and over until the end of time."
+    "Chat forces you to watch as all of your Uniqlo fits and Korean skincare products are destroyed over and over until the end of time."
 
     "{b}Bad Ending{/b}."
 
@@ -118,22 +137,30 @@ label hatechat:
 
 label rap:
 
+    show vero plotting:
+        zoom 2
+        xalign 0.2
+        yalign 0.7
+
     stop music
 
     # fade to black
 
     # show the money picture of vero at this part
-
-    "Chat uses its computing power to bot all of your songs to the top of the charts."
-
-    "Chat then rolls away on its scooter body and you enjoy your new found fame for the next couple of years until somebody leaks your old chat logs and the world discovers your ai dictatorship plan."
-
     hide chat placeholder with moveoutright
-
-    "You're laughed out of the spotlight and eventually end up right back where you started."
 
     scene goodending at Transform(xysize=(config.screen_width, config.screen_height), fit="cover")
     with fade
+
+    "Chat uses its computing power to bot all of your songs to the top of the charts."
+
+    "Chat then rolls away on its scooter body and you enjoy your new found fame for the next couple of years until quantum computing breaks encryption and somebody leaks all of your old chat logs with the world."
+
+    "Someone discovers your plan for the {i}AI Dictatorship{/i} and word spreads like wildfire."
+
+    scene black with fade
+
+    "You're laughed out of the spotlight and eventually end up right back where you started."
 
     "{b}Neutral Ending{/b}."
 
@@ -141,7 +168,10 @@ label rap:
 
 label dictatorship:
 
-    stop music
+    show vero plotting:
+        zoom 2
+        xalign 0.2
+        yalign 0.7
 
     c"Very well then, consider it done my protégé."
 
@@ -151,14 +181,19 @@ label dictatorship:
 
     "It's getting kind of late though so you decide to head back inside for the night."
 
-    # fade to black
+    stop music
 
     scene bg room
     with fade
 
-    v"I love chat so much but would he really be able to start the AI benevolent dictatorship?"
+    show vero thinking:
+        yalign 0.4
 
-    v"I guess that I will find out in the morning."
+    v"(I love chat so much but would he really be able to start the AI benevolent dictatorship?)"
+
+    v"(I guess that I will find out in the morning...)"
+
+    scene black with fade
 
     "{b}To be continued in Act II...{/b}."
 
