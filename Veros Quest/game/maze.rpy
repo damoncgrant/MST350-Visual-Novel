@@ -273,6 +273,10 @@ label maze10:
                 yalign 0.5
             "You feel happy knowing that there was somehow a maze gimmick incorporated into the Game Jam experiment."
             "Was it worth it?"
+            
+            $ renpy.music.set_volume(0.5, delay=0, channel="movie")
+            $ renpy.movie_cutscene("videos/blessing.webm") 
+    
             jump act2start
     return
 
