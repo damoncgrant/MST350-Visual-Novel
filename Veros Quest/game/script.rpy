@@ -194,9 +194,42 @@ label dictatorship:
     v"(I guess that I will find out in the morning...)"
 
     scene black with fade
-
-    "{b}To be continued in Act II...{/b}."
+    jump act2start
 
     return
+
+label act2start:
+
+    default mazeComplete = False
+
+    scene bg room with fade
+
+    show vero thinking:
+        yalign 0.4
+
+    "It's the morning."
+
+    "You are wondering when you will get to see chat again."
+
+    "For now, you boot up the Chromebook to check your emails."
+
+    if mazeComplete is False:
+        menu:
+            "Check email":
+                jump act2email
+
+            "Treacherous 2nd option":
+                jump maze
+    else:
+        jump act2email
+
+    return
+
+label act2email:
+    "Email test"
+    return
+
+
+
 
     
