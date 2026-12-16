@@ -14,7 +14,7 @@ label start:
 
     play music "forest noise.mp3" loop volume 0.5
 
-    "You walks into the alley to take out the trash, out of the corner of his eye he sees something..."
+    "You walk into the alley to take out the trash, out of the corner of your eye you see something..."
 
     scene bg alley:
         zoom 0.5
@@ -431,6 +431,11 @@ label store:
 
     ai2"These are the only two things left unsold. PICK ONE."
 
+    show vero thinking:
+        zoom 0.8
+        xalign 0.1
+        yalign 0.4
+
     menu:
         v"(I guess that I don't really want to go home empty handed)"
 
@@ -439,6 +444,11 @@ label store:
 
         "The low crotch pants really fit with my style actually":
             ai2"Your sense of style is truly awful, I should really be paying you to take that away."
+
+    show vero silly with dissolve:
+        zoom 0.7
+        yalign 0.7
+        xalign 0.2
 
     ai2"Now get the fuck out of my store."
 
@@ -532,6 +542,10 @@ label wrongChoice:
     hide vero
     hide bot
     hide chat
+
+    play sound "vero dismembered.ogg"
+    pause 2.0
+
     jump epilogue
 
 
