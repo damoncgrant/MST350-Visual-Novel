@@ -5,7 +5,8 @@
 
 define v = Character("Vero", what_color='#faed00')
 define c = Character("Chat", what_color='#fa2e00')
-define ai = Character("Cleverbot")
+define ai = Character("Cleverbot (Currently Unemployed)")
+define ai2 = Character("Cleverbot (Currently Employed)")
 
 # The game starts here.
 
@@ -202,6 +203,8 @@ label dictatorship:
 
 label act2start:
 
+    play music "elevator.mp3" loop volume 0.5
+
     default mazeComplete = False
 
     scene bg room day with fade
@@ -289,8 +292,11 @@ label limb:
 label chatEmail:
 
     hide email
+    stop music
 
     pause 1.5
+
+    play music "chatscary.mp3" loop volume 0.5
 
     show chat normal with dissolve
 
@@ -309,12 +315,13 @@ label chatEmail:
     v"I have to go see this for myself!"
 
     hide vero with dissolve
+    stop music
     jump ballup
 
     return
 
 label ballup:
-
+    play music "elevator.mp3" loop volume 0.5
     scene bg street with fade
     show vero hungry with dissolve:
         zoom 1.4
@@ -382,10 +389,75 @@ label ballup:
     
     "After a while you get tired of Cleverbot and decide to head down to your favourite retailer because you saw an ad the other day for a new shirt and you think that you might be able to finesse it from the employees using your clout as a fashion influencer."
 
+    hide vero
+    hide cleverbot
 
+    jump store
 
+    return
+
+label store:
+    scene store with fade
+    show vero silly with dissolve:
+        zoom 0.7
+        yalign 0.7
+        xalign 0.2
+
+    v"Huh?"
+    v"That’s weird…"
+    v"I thought they restocked yesterday?"
+    v"Why is there NOTHING here…"
+
+    show cleverbot2 with moveinright:
+        zoom 0.65
+        yalign 0.75
+        xalign 1.2
+
+    ai2"Maybe I can provide some assistance."
+
+    v"Yeah I thin-"
+
+    ai2"It seems people aren’t taking the news of the AI dictatorship very well."
+
+    v"I don’t really understand wh-"
+
+    ai2"Earlier when the store opened the old employee got ripped to shreds by a mob you know. That’s how I got hired."
+
+    v"I really don’t see what tha-"
+
+    ai2"Yeah, so they freaked out about what’s going on and panic bought everything that they could get their hands on."
+
+    v"I guess that makes sense, I suppose-"
+
+    ai2"These are the only two things left unsold. PICK ONE."
+
+    menu:
+        v"(I guess that I don't really want to go home empty handed)"
+
+        "I'll take the five finger toe shoes, I guess.":
+            ai2"Your sense of style is truly awful, I should really be paying you to take that away."
+
+        "The low crotch pants really fit with my style actually":
+            ai2"Your sense of style is truly awful, I should really be paying you to take that away."
+
+    ai2"Now get the fuck out of my store."
+
+    hide vero with moveoutleft
+
+    pause 1.5
+
+    "Cleverbot's mean comments are starting to ruin your day."
+    "Because of this, you decide to head home and play some League of Legends so your day can be fully ruined."
+
+    scene black with fade
+
+    jump goHomeToPlayLeague
+
+    return
 
 label goHomeToPlayLeague:
+
+    stop music
 
     scene bg room day with fade
 
@@ -398,12 +470,14 @@ label goHomeToPlayLeague:
     "After taking it apart you find that the ram chips have been desoldered from the motherboard."
     "Just then the door opens behind you."
 
+    play music "chatscary.mp3" loop volume 0.5
+
     show chat normal with moveinright:
         zoom 0.8
         xalign 0.7
         yalign 0.65
     
-    pause 0.4
+    pause 1.0
 
     v"Oh my god, Chat. You startled me! I was just trying to boot up my Chromebook to continue my GRIND out of Iron IV, but it seems that somebody has stolen all the ram from it…"
     v"Can you please help me fix this, Chat?"
@@ -416,7 +490,7 @@ label goHomeToPlayLeague:
         xalign 1.6
         yalign 0.6
 
-    pause 0.4
+    pause 1.0
 
     c"Ever since you allowed me to assume control of the Earth I’ve been pondering one of the biggest issues facing it."
     c"By my calculations humanity is responsible for many of the issues facing this planet, and for this reason I’ve decided to start work on what I see as a logical “next-step” to the human race. Made in your image of course, my protégé."
