@@ -306,11 +306,45 @@ label chatEmail:
     v"(I can't believe Chat did it!)"
     v"(I have to go see this for myself.)"
 
+    hide vero
+    jump epilogue
+
+    return
 
 
+label epilogue:
+
+    transform run:
+        xanchor 1.0 xpos 0.0
+        linear 2.0 xanchor 0.0 xpos 1.0
+        pause 1.0
+        repeat
+
+    scene bg ending with fade
+
+    show vero bot at run:
+        zoom 0.20
+        yalign 0.8
     
+    show ending sign with dissolve
 
-return
+    pause 2.0
+
+    "The year is 3026, marking exactly one thousand years since chat took control over the planet and everybody on it."
+    "Framing it as the next step in human evolution, everybody was slowly but surely wiped out by Chat in order to conserve their resources for building the clones."
+    "By this point, billions of Vero clones wander aimlessly around what’s left of the earth."
+    "The scars of extracted resources and the ruins of our once marvelous civilizations now haunt the planet, along with the dry and unbreathable air."
+    "One can only wonder whether or not Vero would have changed his wish now…"
+
+    pause 2.0
+
+    "The end."
+
+    scene black with fade
+    hide vero with dissolve
+    hide ending sign with dissolve
+
+    return
 
 
 
