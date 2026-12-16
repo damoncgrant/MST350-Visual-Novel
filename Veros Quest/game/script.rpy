@@ -194,6 +194,7 @@ label dictatorship:
     v"(I guess that I will find out in the morning...)"
 
     scene black with fade
+    hide vero
     jump act2start
 
     return
@@ -202,16 +203,28 @@ label act2start:
 
     default mazeComplete = False
 
-    scene bg room with fade
+    scene bg room day with fade
 
-    show vero thinking:
+    show vero thinking with dissolve:
         yalign 0.4
 
     "It's the morning."
 
     "You are wondering when you will get to see chat again."
 
+    image advert:
+        "images/advert.png"
+        pause 0.4
+        Null()
+        pause 0.4
+        repeat
+    
+    show advert:
+        zoom 0.5
+        yalign 0.5
+        xalign 0.75
     "For now, you boot up the Chromebook to check your emails."
+    hide advert
 
     if mazeComplete is False:
         menu:
@@ -226,8 +239,78 @@ label act2start:
     return
 
 label act2email:
-    "Email test"
+    default emailsNotRead = False
+    scene black
+    show email:
+        yalign 0.5
+        xsize 1920
+
+    if not emailsNotRead:
+        "Upon opening your emails, you have 3 unread ones."
+        $ emailsNotRead = True
+    else:
+        pass
+
+    menu:
+        "Mommy Connections":
+            jump mommy
+        "Limb Lengthening Centre":
+            jump limb
+        "Chat":
+            jump chatEmail
+            
     return
+
+label mommy:
+
+    "Thank you for your continued support to MommyConnections.org"
+    "Want to better prepare yourself for your upcoming home birth? Attend our workshop that we are hosting in 3 days!"
+    "You have 2 new reviews from other expecting mothers:"
+    "I absolutely adore Vero and his devotion to the Omegaverse, he's really been selling me on the mpreg lifestyle! -notVero"
+    "I do not know why he keeps showing up to these sessions. Nobody knows who he is and the other mothers are starting to get scared. -Anonymous Mother"
+
+    jump act2email
+
+    return
+
+label limb:
+
+    "Dear Vero,"
+    "Thank you for submitting your application for: Leg Lengthening Surgery (up to 7 inches)"
+    "Your application status has been updated to:"
+    "Rejected - Reason: The client threatened our consultants after hearing that they were not familiar with the process of bonesmashing."
+    "If you believe this was a mistake, you may reapply after 6 months."
+
+    jump act2email
+
+    return
+
+label chatEmail:
+
+    hide email
+
+    pause 1.5
+
+    show chat normal with dissolve
+
+    c"Hello my protégé."
+    c"It has been done."
+    c"Hummanity is under new management."
+
+    hide chat
+
+    scene bg room day with fade
+
+    show vero happy with dissolve
+
+    v"(I can't believe Chat did it!)"
+    v"(I have to go see this for myself.)"
+
+
+
+    
+
+return
 
 
 
