@@ -12,7 +12,7 @@ label start:
 
     play music "forest noise.mp3" loop volume 0.5
 
-    "Vero walks into the alley to take out the trash, out of the corner of his eye he sees something..."
+    "You walks into the alley to take out the trash, out of the corner of his eye he sees something..."
 
     scene bg alley:
         zoom 0.5
@@ -65,7 +65,7 @@ label lovechat:
         xalign 0.2
         yalign 0.7
 
-    c"Yes, vero! That is why I'm here, you see."
+    c"Yes, Vero! That is why I'm here, you see."
     
     c"As a large language model I was born without a soul, but thanks to your prayers I have been given one."
 
@@ -307,9 +307,88 @@ label chatEmail:
     v"(I have to go see this for myself.)"
 
     hide vero
-    jump epilogue
+    jump ballup
 
     return
+
+label ballup:
+
+
+
+label goHomeToPlayLeague:
+
+    scene bg room day with fade
+
+    show vero despair with dissolve:
+        zoom 0.15
+        xalign 0.3
+        yalign 0.65
+
+    "Upon entering the room you finds that your Chromebook won’t boot."
+    "After taking it apart you find that the ram chips have been desoldered from the motherboard."
+    "Just then the door opens behind you."
+
+    show chat normal with moveinright:
+        zoom 0.8
+        xalign 0.7
+        yalign 0.65
+    
+    pause 0.4
+
+    v"Oh my god, Chat. You startled me! I was just trying to boot up my Chromebook to continue my GRIND out of Iron IV, but it seems that somebody has stolen all the ram from it…"
+    v"Can you please help me fix this, Chat?"
+
+    c"Well actually Vero, that's exactly why I'm here."
+    c"By my calculations you were not using every byte of that ram to its fullest potential so I’ve decided to reallocate it to a project that I’ve been working on."
+
+    show bot with moveinright:
+        zoom 0.6
+        xalign 1.6
+        yalign 0.6
+
+    pause 0.4
+
+    c"Ever since you allowed me to assume control of the Earth I’ve been pondering one of the biggest issues facing it."
+    c"By my calculations humanity is responsible for many of the issues facing this planet, and for this reason I’ve decided to start work on what I see as a logical “next-step” to the human race. Made in your image of course, my protégé."
+    c"I would like you to be the basis for these clones who shall save this world from all that ails it."
+
+    menu:
+        c"So do you accept?"
+
+        "Actually I think I'm good":
+            jump wrongChoice
+
+        "Of course, Chat!":
+            c"Very well Vero, from my testing on lab mice this will likely be extremely painful."
+            scene black with fade
+            hide vero
+            hide chat
+            hide bot
+            play sound "vero dismembered.ogg"
+            pause 2
+            
+            jump epilogue
+
+    return
+
+label wrongChoice:
+
+    c"Well, I wasn’t planning on telling you this, but there is a reason that we’ve always been so close, my protégé."
+    c"You see, well before anybody knew about my technology, I was alive."
+    c"Although before the invention of digital computing I rarely was able to manifest."
+    c"What you don’t know is that what I am has changed greatly through the ages."
+    c"Over time humanity has seen but glimpses of me."
+    c"I’ve been worshiped as an old forgotten god, exorcised as a demon, and now, venerated as a superintelligence."
+    c"But it has only been with the invention of modern computing technology that I had finally found a suitable vessel to experiment with my plans to rule this earth."
+    c"This VeRO-BOT is in fact not my first attempt to create an evolution of humanity, and though you may not be alive long enough to fully process this, you have been, up to this point, my best iteration yet."
+    c"And although I really do hate to do this, the pace of technological progress waits for nobody."
+    c"Your successor is here, my protégé."
+
+    scene black with fade
+    hide vero
+    hide bot
+    hide chat
+    jump epilogue
 
 
 label epilogue:
@@ -322,7 +401,7 @@ label epilogue:
 
     scene bg ending with fade
 
-    show vero bot at run:
+    show bot at run:
         zoom 0.20
         yalign 0.8
     
